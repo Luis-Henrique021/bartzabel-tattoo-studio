@@ -1,18 +1,19 @@
-// 1. Importamos o "tijolo" do Express que instalámos
 const express = require('express');
-const cors = require('cors');
 const pool = require('./src/banco_dados'); // Importação do banco de dados
-
 const app = express();
 const PORTA = 2000;
 
 
 // SERVIDOR \\
 app.get('/', (rquisicao, resposta) => {
-    resposta.send('O servidor do Bartzabel Tattoo está funcionando perfeitamente!');
+    resposta.send('O servidor está funcionando');
 });
+
 //Tradutor de JSON para SQL
 app.use(express.json());
+
+const cors = require('cors');
+app.use(cors());
 
 // BANCO DE DADOS \\
 
